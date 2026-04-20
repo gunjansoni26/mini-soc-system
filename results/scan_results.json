@@ -1,0 +1,46 @@
+{
+    "generated_at": "2026-04-20 14:31:40",
+    "hosts": [
+        {
+            "ip": "10.0.2.2",
+            "mac": "52:55:0a:00:02:02",
+            "hostname": "Unknown",
+            "open_ports": [
+                {
+                    "port": 135,
+                    "service": "MSRPC",
+                    "state": "open"
+                },
+                {
+                    "port": 445,
+                    "service": "SMB",
+                    "state": "open"
+                }
+            ],
+            "risk_score": 40,
+            "risk_level": "Medium",
+            "flags": [
+                "Hostname unresolved",
+                "MSRPC exposed",
+                "SMB exposed"
+            ]
+        },
+        {
+            "ip": "10.0.2.3",
+            "mac": "52:55:0a:00:02:03",
+            "hostname": "Unknown",
+            "open_ports": [
+                {
+                    "port": 53,
+                    "service": "DNS",
+                    "state": "open"
+                }
+            ],
+            "risk_score": 5,
+            "risk_level": "Low",
+            "flags": [
+                "Hostname unresolved"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Network Scanner Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Smart Network Scanner Dashboard</h1>
+        <p class="subtitle">Generated at: {{ generated_at if generated_at else 'No scan data yet' }}</p>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Hosts</h3>
+                <p>{{ total_hosts }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Open Ports</h3>
+                <p>{{ total_open_ports }}</p>
+            </div>
+            <div class="stat-card high">
+                <h3>High Risk Hosts</h3>
+                <p>{{ high_risk_hosts }}</p>
+            </div>
+            <div class="stat-card warning">
+                <h3>Suspicious Flags</h3>
+                <p>{{ suspicious_flags }}</p>
+            </div>
+        </div>
+
+        {% for host in hosts %}
+        <div class="host-card {{ host.risk_level|lower }}">
+            <div class="host-header">
+                <h2>{{ host.ip }}</h2>
+                <span class="badge {{ host.risk_level|lower }}">{{ host.risk_level }} ({{ host.risk_score }})</span>
+            </div>
+
+            <p><strong>MAC:</strong> {{ host.mac }}</p>
+            <p><strong>Hostname:</strong> {{ host.hostname }}</p>
+            <p><strong>Flags:</strong> {{ host.flags | join(', ') if host.flags else 'None' }}</p>
+
+            <h3>Open Ports</h3>
+            {% if host.open_ports %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Port</th>
+                        <th>Service</th>
+                        <th>State</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for port in host.open_ports %}
+                    <tr>
+                        <td>{{ port.port }}</td>
+                        <td>{{ port.service }}</td>
+                        <td>{{ port.state }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p>No open ports found.</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
